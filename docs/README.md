@@ -31,6 +31,7 @@ The only endpoint so far is `GET /v1/health`, which reports that the server is a
 | Linting        | golangci-lint (`depguard`)     |
 | API definition | OpenAPI, Swagger UI            |
 | Commands       | just                           |
+| CI             | GitHub Actions                 |
 
 ## Usage
 

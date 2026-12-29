@@ -31,6 +31,7 @@
 | 検査       | golangci-lint (`depguard`) |
 | API の定義 | OpenAPI、Swagger UI        |
 | コマンド   | just                       |
+| CI         | GitHub Actions             |
 
 ## 使い方
 
