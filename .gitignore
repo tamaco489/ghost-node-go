@@ -1,0 +1,21 @@
+# 指示書、result、metrics、バックアップの置き場所
+tmp/
+
+# Go のビルド成果物とテストの出力
+bin/
+*.exe
+*.test
+*.out
+
+# 環境変数と機密情報
+.env
+.env.*
+!.env.example
+
+# Claude Code の端末ごとの設定と作業用のコピー
+.claude/settings.local.json
+.claude/worktrees/
+
+# OS とエディタ
+.DS_Store
+.idea/
