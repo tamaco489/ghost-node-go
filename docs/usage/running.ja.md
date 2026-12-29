@@ -29,12 +29,16 @@ just run
 
 ## 検査とテスト
 
-| コマンド            | 確かめること                  |
-| ------------------- | ----------------------------- |
-| `just go-lint`      | 書式、lint、層の依存の向き    |
-| `just go-test`      | テスト (データ競合の検出つき) |
-| `just go-mod-check` | `go.mod` の依存の過不足       |
-| `just hooks-test`   | Claude Code のフック          |
+| コマンド                  | 確かめること                  |
+| ------------------------- | ----------------------------- |
+| `just go-lint`            | 書式、lint、層の依存の向き    |
+| `just go-test`            | テスト (データ競合の検出つき) |
+| `just go-mod-check`       | `go.mod` の依存の過不足       |
+| `just hooks-test`         | Claude Code のフック          |
+| `just shell-lint`         | シェルのファイル              |
+| `just workflow-lint`      | workflow の構文               |
+| `just workflow-audit`     | workflow の安全性             |
+| `just actions-lock-check` | action の固定                 |
 
 ## 層と依存の向き
 

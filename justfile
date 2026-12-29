@@ -41,3 +41,23 @@ api-docs-down:
 [group('lint')]
 hooks-test:
     python3 .claude/hooks/reviewer_readonly_test.py
+
+# シェルのファイルを shellcheck で検査する (まだコミットしていないファイルも含む)
+[group('lint')]
+shell-lint:
+    shellcheck $(git ls-files --cached --others --exclude-standard '*.sh')
+
+# workflow の構文を actionlint で検査する
+[group('lint')]
+workflow-lint:
+    actionlint
+
+# workflow の安全性を zizmor で検査する (--strict-collection: 読めないファイルを飛ばさずに失敗させる)
+[group('lint')]
+workflow-audit:
+    zizmor --strict-collection .github/workflows
+
+# action が lockfile で固定され、タグの中身が変わっていないかを確かめる
+[group('lint')]
+actions-lock-check:
+    gh actions-lock --verify
