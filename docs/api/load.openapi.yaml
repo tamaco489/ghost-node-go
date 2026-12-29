@@ -1,0 +1,24 @@
+openapi: 3.1.2
+info:
+  title: ghost-node-go API
+  version: 1.0.0
+  description: |
+    負荷テストの標的にする HTTP サーバーの API です。
+servers:
+  - url: http://127.0.0.1:28080
+paths:
+  /v1/health:
+    get:
+      summary: 生存の確認
+      security: []
+      responses:
+        "200":
+          description: 動いている
+          content:
+            application/json:
+              schema:
+                type: object
+                additionalProperties: false
+                required: [status]
+                properties:
+                  status: { const: ok }

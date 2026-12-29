@@ -1,0 +1,79 @@
+version: "2"
+
+linters:
+  default: standard
+  enable:
+    - depguard
+    - errorlint
+    - modernize
+  settings:
+    # 層の依存の向きを確かめる。向きの説明は .claude/rules/go/architecture.md にある
+    # DOC: https://github.com/OpenPeeDeeP/depguard
+    depguard:
+      rules:
+        domain:
+          list-mode: strict
+          files: ["**/internal/domain/**"]
+          allow:
+            - $gostd
+            - github.com/tamaco489/ghost-node-go/internal/domain
+          # $gostd で許したパッケージを禁止するには、$ を付ける
+          deny: &io
+            - { pkg: net/http$, desc: "内側の層は HTTP を知らない" }
+            - { pkg: net/http/, desc: "内側の層は HTTP を知らない" }
+            - { pkg: database/sql$, desc: "内側の層は DB を知らない" }
+            - { pkg: database/sql/, desc: "内側の層は DB を知らない" }
+        usecase:
+          list-mode: strict
+          files: ["**/internal/usecase/**"]
+          allow:
+            - $gostd
+            - github.com/tamaco489/ghost-node-go/internal/domain
+            - github.com/tamaco489/ghost-node-go/internal/usecase
+          deny: *io
+        handler:
+          list-mode: lax
+          files: ["**/internal/adapter/handler/**"]
+          deny:
+            - {
+                pkg: github.com/tamaco489/ghost-node-go/internal/adapter/repository,
+                desc: "adapter どうしは依存しない",
+              }
+            - {
+                pkg: github.com/tamaco489/ghost-node-go/internal/infrastructure,
+                desc: "組み立ては cmd で行う",
+              }
+        repository:
+          list-mode: lax
+          files: ["**/internal/adapter/repository/**"]
+          deny:
+            - {
+                pkg: github.com/tamaco489/ghost-node-go/internal/adapter/handler,
+                desc: "adapter どうしは依存しない",
+              }
+            - {
+                pkg: github.com/tamaco489/ghost-node-go/internal/infrastructure,
+                desc: "組み立ては cmd で行う",
+              }
+        infrastructure:
+          list-mode: lax
+          files: ["**/internal/infrastructure/**"]
+          deny:
+            - {
+                pkg: github.com/tamaco489/ghost-node-go/internal/adapter,
+                desc: "組み立ては cmd で行う",
+              }
+            - {
+                pkg: github.com/tamaco489/ghost-node-go/internal/usecase,
+                desc: "組み立ては cmd で行う",
+              }
+
+formatters:
+  enable:
+    - gofmt
+    - goimports
+
+# 既定では、同じ指摘が 3 件を超えると表示されない
+issues:
+  max-issues-per-linter: 0
+  max-same-issues: 0
