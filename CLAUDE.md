@@ -29,24 +29,32 @@
 - 「常に」の規約は、毎回読み込まれる
 - それ以外は `paths` に合うファイルを Read で開いたときに読み込まれる。新しいファイルを作る前や、シェルで編集する前は、対象の規約を Read で開く
 
-| ファイル                                | 内容                         | 読み込まれるとき      |
-| --------------------------------------- | ---------------------------- | --------------------- |
-| `.claude/rules/common/working.md`       | 作業の範囲、承認、検証、報告 | 常に                  |
-| `.claude/rules/common/subagents.md`     | エージェントの使い分け       | 常に                  |
-| `.claude/rules/common/writing.md`       | 日本語の書き方と書式         | 常に                  |
-| `.claude/rules/code/comments.md`        | コメントの書き方             | 常に                  |
-| `.claude/rules/code/justfile.md`        | justfile とシェルの書き方    | 常に                  |
-| `.claude/rules/github/labels.md`        | ラベルの一覧                 | 常に                  |
-| `.claude/rules/go/common.md`            | Go の共通の書き方            | Go のコードと設定     |
-| `.claude/rules/go/architecture.md`      | 層と依存の向き               | `cmd/`、`internal/`   |
-| `.claude/rules/go/http.md`              | HTTP サーバー                | `handler`、起動の処理 |
-| `.claude/rules/go/test.md`              | テスト                       | `*_test.go`           |
-| `.claude/rules/docs/writing.md`         | 文書の書き方                 | `docs/`、README       |
-| `.claude/rules/claude/general.md`       | `CLAUDE.md`、権限、フック    | 設定とフック          |
-| `.claude/rules/claude/rules.md`         | 規約の書き方                 | `.claude/rules/`      |
-| `.claude/rules/claude/agents.md`        | エージェントの書き方         | `.claude/agents/`     |
-| `.claude/rules/claude/skills.md`        | スキルの書き方               | `.claude/skills/`     |
-| `.claude/rules/claude/retrospective.md` | スキルの振り返り             | `.claude/skills/`     |
+| ファイル                                        | 内容                         | 読み込まれるとき         |
+| ----------------------------------------------- | ---------------------------- | ------------------------ |
+| `.claude/rules/common/working.md`               | 作業の範囲、承認、検証、報告 | 常に                     |
+| `.claude/rules/common/subagents.md`             | エージェントの使い分け       | 常に                     |
+| `.claude/rules/common/writing.md`               | 日本語の書き方と書式         | 常に                     |
+| `.claude/rules/code/comments.md`                | コメントの書き方             | 常に                     |
+| `.claude/rules/code/justfile.md`                | justfile とシェルの書き方    | 常に                     |
+| `.claude/rules/github/labels.md`                | ラベルの一覧                 | 常に                     |
+| `.claude/rules/go/common.md`                    | Go の共通の書き方            | Go のコードと設定        |
+| `.claude/rules/go/architecture.md`              | 層と依存の向き               | `cmd/`、`internal/`      |
+| `.claude/rules/go/http.md`                      | HTTP サーバー                | `handler`、起動の処理    |
+| `.claude/rules/go/test.md`                      | テスト                       | `*_test.go`              |
+| `.claude/rules/docs/writing.md`                 | 文書の書き方                 | `docs/`、README          |
+| `.claude/rules/db/schema.md`                    | テーブルの定義               | `db/schema/`             |
+| `.claude/rules/db/load.md`                      | データの投入                 | `db/`                    |
+| `.claude/rules/container/docker.md`             | コンテナ                     | Dockerfile、Compose      |
+| `.claude/rules/github-actions/common.md`        | 権限、action の固定          | workflow と action       |
+| `.claude/rules/github-actions/ci.md`            | CI                           | `ci-*.yaml`              |
+| `.claude/rules/github-actions/cd.md`            | CD                           | `cd-*.yaml`              |
+| `.claude/rules/github-actions/claude-action.md` | Claude を動かす workflow     | `claude-*.yaml`          |
+| `.claude/rules/deps/update.md`                  | 依存の更新                   | バージョンを書くファイル |
+| `.claude/rules/claude/general.md`               | `CLAUDE.md`、権限、フック    | 設定とフック             |
+| `.claude/rules/claude/rules.md`                 | 規約の書き方                 | `.claude/rules/`         |
+| `.claude/rules/claude/agents.md`                | エージェントの書き方         | `.claude/agents/`        |
+| `.claude/rules/claude/skills.md`                | スキルの書き方               | `.claude/skills/`        |
+| `.claude/rules/claude/retrospective.md`         | スキルの振り返り             | `.claude/skills/`        |
 
 `docs/` は規約ではなく現状の説明を持つ。**構成や前提を変えたら一緒に更新する。** 英語 (`.md`) と日本語 (`.ja.md`) の両方をそろえる。API の定義 (`.openapi.yaml`) は日本語の 1 つだけで、英語版は作らない。
 
