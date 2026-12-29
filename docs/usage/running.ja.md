@@ -1,0 +1,50 @@
+# サーバーの実行
+
+[English](./running.md) | [日本語](./running.ja.md)
+
+サーバーの起動と停止の詳細、検査とテストの動かし方です。
+
+## 起動と停止
+
+```sh
+just run
+```
+
+起動すると、待ち受けるアドレスをログに出します。`SIGINT` (Ctrl-C) か `SIGTERM` を受けると、新しい接続を断り、処理中のリクエストを最大 10 秒待ってから終わります。
+
+| 環境変数      | 内容               | 既定値            |
+| ------------- | ------------------ | ----------------- |
+| `SERVER_ADDR` | 待ち受けるアドレス | `127.0.0.1:28080` |
+
+`just health` は、既定のアドレスを呼びます。
+
+## 期限
+
+| 対象                           | 期限  |
+| ------------------------------ | ----- |
+| リクエストのヘッダーの受信     | 5 秒  |
+| リクエスト全体の受信           | 10 秒 |
+| 応答の書き込み                 | 10 秒 |
+| 次のリクエストを待つ接続の保持 | 60 秒 |
+
+## 検査とテスト
+
+| コマンド            | 確かめること                  |
+| ------------------- | ----------------------------- |
+| `just go-lint`      | 書式、lint、層の依存の向き    |
+| `just go-test`      | テスト (データ競合の検出つき) |
+| `just go-mod-check` | `go.mod` の依存の過不足       |
+| `just hooks-test`   | Claude Code のフック          |
+
+## 層と依存の向き
+
+| 場所                           | 置くもの                             | 参照してよい内部の層 |
+| ------------------------------ | ------------------------------------ | -------------------- |
+| `internal/domain/`             | 業務ルール                           | なし                 |
+| `internal/usecase/`            | 処理の流れと repository の interface | `domain`             |
+| `internal/adapter/handler/`    | HTTP の要求の解析と応答              | `usecase`、`domain`  |
+| `internal/adapter/repository/` | `usecase` の interface の実装        | `usecase`、`domain`  |
+| `internal/infrastructure/`     | HTTP サーバーの起動と停止            | `domain`             |
+| `cmd/server/`                  | 組み立て                             | すべて               |
+
+向きは [.golangci.yaml](../../.golangci.yaml) の `depguard` が確かめます。
