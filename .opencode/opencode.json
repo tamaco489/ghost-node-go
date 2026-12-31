@@ -1,0 +1,89 @@
+{
+  "$schema": "https://opencode.ai/config.json",
+  "permissions": [
+    { "action": "shell", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "just go-lint", "effect": "allow" },
+    { "action": "shell", "resource": "just go-test", "effect": "allow" },
+    { "action": "shell", "resource": "just go-mod-check", "effect": "allow" },
+    { "action": "shell", "resource": "git status *", "effect": "allow" },
+    { "action": "shell", "resource": "git diff *", "effect": "allow" },
+    { "action": "shell", "resource": "git log *", "effect": "allow" },
+    { "action": "shell", "resource": "git add *", "effect": "allow" },
+    {
+      "action": "shell",
+      "resource": "git switch -c */issue-*",
+      "effect": "allow"
+    },
+    { "action": "shell", "resource": "git commit -m *", "effect": "allow" },
+    {
+      "action": "shell",
+      "resource": "git push -u origin */issue-*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "git push origin */issue-*",
+      "effect": "allow"
+    },
+    {
+      "action": "shell",
+      "resource": "gh pr create --draft *",
+      "effect": "allow"
+    },
+    { "action": "shell", "resource": "git status*>*", "effect": "ask" },
+    { "action": "shell", "resource": "git diff*>*", "effect": "ask" },
+    { "action": "shell", "resource": "git log*>*", "effect": "ask" },
+    { "action": "shell", "resource": "git add*>*", "effect": "ask" },
+    { "action": "shell", "resource": "git switch*>*", "effect": "ask" },
+    { "action": "shell", "resource": "git push*>*", "effect": "ask" },
+    { "action": "shell", "resource": "git diff *--ou*", "effect": "ask" },
+    { "action": "shell", "resource": "git log *--ou*", "effect": "ask" },
+    { "action": "shell", "resource": "git diff *--no-i*", "effect": "ask" },
+    { "action": "shell", "resource": "git switch -c * ?*", "effect": "ask" },
+    { "action": "shell", "resource": "git add -*", "effect": "ask" },
+    { "action": "shell", "resource": "git add * -*", "effect": "ask" },
+    { "action": "shell", "resource": "git add .", "effect": "ask" },
+    { "action": "shell", "resource": "git add *.env*", "effect": "ask" },
+    { "action": "shell", "resource": "gh pr create *-F*", "effect": "ask" },
+    {
+      "action": "shell",
+      "resource": "gh pr create *--body-file*",
+      "effect": "ask"
+    },
+    { "action": "shell", "resource": "gh pr create *-R*", "effect": "ask" },
+    { "action": "shell", "resource": "gh pr create *--repo*", "effect": "ask" },
+    { "action": "shell", "resource": "git commit *--no-*", "effect": "deny" },
+    { "action": "shell", "resource": "git commit * -n*", "effect": "deny" },
+    { "action": "shell", "resource": "git commit * -?n*", "effect": "deny" },
+    { "action": "shell", "resource": "git push * main", "effect": "deny" },
+    { "action": "shell", "resource": "git push origin * ?*", "effect": "deny" },
+    {
+      "action": "shell",
+      "resource": "git push -u origin * ?*",
+      "effect": "deny"
+    },
+    { "action": "shell", "resource": "git push *:*", "effect": "deny" },
+    { "action": "shell", "resource": "git push *+*", "effect": "deny" },
+    { "action": "shell", "resource": "git push * -f*", "effect": "deny" },
+    { "action": "shell", "resource": "git push *--f*", "effect": "deny" },
+    { "action": "shell", "resource": "git push * -d*", "effect": "deny" },
+    { "action": "shell", "resource": "git push *--d*", "effect": "deny" },
+    { "action": "shell", "resource": "git push *--no-*", "effect": "deny" },
+    { "action": "shell", "resource": "rm *", "effect": "deny" },
+    { "action": "edit", "resource": "*", "effect": "allow" },
+    { "action": "edit", "resource": ".git/*", "effect": "ask" },
+    { "action": "edit", "resource": ".claude/*", "effect": "ask" },
+    { "action": "edit", "resource": ".github/*", "effect": "ask" },
+    { "action": "edit", "resource": "AGENTS.md", "effect": "ask" },
+    { "action": "edit", "resource": "CLAUDE.md", "effect": "ask" },
+    { "action": "edit", "resource": "*.opencode/*", "effect": "ask" },
+    { "action": "edit", "resource": "*opencode.json*", "effect": "ask" },
+    { "action": "edit", "resource": "justfile", "effect": "ask" },
+    { "action": "edit", "resource": ".golangci.yaml", "effect": "ask" },
+    { "action": "edit", "resource": ".tool-versions", "effect": "ask" },
+    { "action": "edit", "resource": "*.env", "effect": "ask" },
+    { "action": "edit", "resource": "*.env.*", "effect": "ask" },
+    { "action": "read", "resource": "tmp/secrets/*", "effect": "deny" },
+    { "action": "external_directory", "resource": "*", "effect": "ask" }
+  ]
+}
