@@ -84,6 +84,43 @@
     { "action": "edit", "resource": "*.env", "effect": "ask" },
     { "action": "edit", "resource": "*.env.*", "effect": "ask" },
     { "action": "read", "resource": "tmp/secrets/*", "effect": "deny" },
-    { "action": "external_directory", "resource": "*", "effect": "ask" }
+    { "action": "external_directory", "resource": "*", "effect": "ask" },
+    { "action": "shell", "resource": "gh issue view *", "effect": "allow" },
+    { "action": "shell", "resource": "gh run view *", "effect": "allow" },
+    {
+      "action": "shell",
+      "resource": "gh issue view *--comments*",
+      "effect": "ask"
+    },
+    { "action": "shell", "resource": "gh issue view *-c*", "effect": "ask" },
+    {
+      "action": "shell",
+      "resource": "gh issue view *--json*",
+      "effect": "ask"
+    },
+    { "action": "shell", "resource": "gh issue view *-R*", "effect": "ask" },
+    {
+      "action": "shell",
+      "resource": "gh issue view *--repo*",
+      "effect": "ask"
+    },
+    { "action": "shell", "resource": "gh issue view *http*", "effect": "ask" },
+    { "action": "shell", "resource": "gh issue view *-w*", "effect": "ask" },
+    {
+      "action": "shell",
+      "resource": "gh issue view *--web*",
+      "effect": "ask"
+    },
+    { "action": "shell", "resource": "gh issue view *>*", "effect": "ask" },
+    { "action": "shell", "resource": "gh run view *-R*", "effect": "ask" },
+    { "action": "shell", "resource": "gh run view *--repo*", "effect": "ask" },
+    { "action": "shell", "resource": "gh run view *http*", "effect": "ask" },
+    { "action": "shell", "resource": "gh run view *-w*", "effect": "ask" },
+    { "action": "shell", "resource": "gh run view *--web*", "effect": "ask" },
+    { "action": "shell", "resource": "gh run view *>*", "effect": "ask" },
+    { "action": "shell", "resource": "gh run view *-v*", "effect": "ask" },
+    { "action": "shell", "resource": "gh issue view *://*", "effect": "ask" },
+    { "action": "shell", "resource": "gh run view *://*", "effect": "ask" },
+    { "action": "shell", "resource": "gh issue view */*", "effect": "ask" }
   ]
 }
