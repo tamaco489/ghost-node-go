@@ -42,6 +42,26 @@ api-docs-up:
 api-docs-down:
     docker compose --file docs/api/compose.yaml down
 
+# PostgreSQL を起動し、接続できるまで待つ (127.0.0.1:25432)
+[group('db')]
+db-up:
+    docker compose up --wait
+
+# PostgreSQL を止めて、コンテナを消す (データは残る)
+[group('db')]
+db-down:
+    docker compose down
+
+# PostgreSQL のログを表示する
+[group('db')]
+db-logs:
+    docker compose logs --no-color db
+
+# 起動している PostgreSQL に psql で接続する
+[group('db')]
+db-psql:
+    docker compose exec db psql --no-psqlrc -h 127.0.0.1 -U ghost_node_go -d ghost_node_go
+
 # フックの試験を動かす
 [group('lint')]
 hooks-test:
