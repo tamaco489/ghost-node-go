@@ -42,6 +42,7 @@
 | `.claude/rules/go/architecture.md`              | 層と依存の向き               | `cmd/`、`internal/`      |
 | `.claude/rules/go/http.md`                      | HTTP サーバー                | `handler`、起動の処理    |
 | `.claude/rules/go/test.md`                      | テスト                       | `*_test.go`              |
+| `.claude/rules/go/sqlgen.md`                    | SQL を生成するツール         | SQL の生成ツールと CSV   |
 | `.claude/rules/docs/writing.md`                 | 文書の書き方                 | `docs/`、README          |
 | `.claude/rules/db/schema.md`                    | テーブルの定義               | `db/schema/`             |
 | `.claude/rules/db/load.md`                      | データの投入                 | `db/`                    |

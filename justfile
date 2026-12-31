@@ -32,6 +32,22 @@ go-test:
 go-mod-check:
     go mod tidy -diff
 
+# SQL を生成するツールのコードの書式と lint を検査する
+[group('sqlgen')]
+[working-directory('tools/sqlgen')]
+sqlgen-lint:
+    golangci-lint run
+
+# SQL を生成するツールのテストを動かす (db/schema/ だけの変更ではキャッシュが無効にならないので、毎回動かす)
+[group('sqlgen')]
+sqlgen-test:
+    go -C tools/sqlgen test -count=1 ./...
+
+# SQL を生成するツールの依存に過不足がないかを確かめる
+[group('sqlgen')]
+sqlgen-mod-check:
+    go -C tools/sqlgen mod tidy -diff
+
 # Swagger UI を起動する (http://127.0.0.1:28081)
 [group('api')]
 api-docs-up:
@@ -61,6 +77,16 @@ db-logs:
 [group('db')]
 db-psql:
     docker compose exec db psql --no-psqlrc -h 127.0.0.1 -U ghost_node_go -d ghost_node_go
+
+# マスターの CSV を検査し、投入用の SQL を db/generated/ に生成する (ファイルを書き換える)
+[group('db')]
+db-gen:
+    scripts/db-gen.sh
+
+# マスター、共有の表、ユーザーの SQL を 2 回生成し、出力が同じになるかを確かめる (ファイルを書き換える)
+[group('db')]
+db-gen-check:
+    scripts/db-gen-check.sh
 
 # フックの試験を動かす
 [group('lint')]

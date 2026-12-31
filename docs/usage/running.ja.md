@@ -48,19 +48,33 @@ cp .env.example .env
 
 パスワードは、データのボリュームを最初に作るときに設定されます。あとで `.env` の値を変えても、DB のパスワードは変わりません。
 
+## SQL の生成
+
+[db/master](../../db/master) の CSV を検査し、DB に入れる SQL を `db/generated/` に生成します。ツールは [tools/sqlgen](../../tools/sqlgen) にあり、手元の Go で動きます。DB は要りません。
+
+```sh
+just db-gen
+```
+
+`master.sql`、`shared.sql`、`users.sql` の 3 つができます。`users.sql` は 300 MB を超えるので、生成した SQL はコミットしません。
+
 ## 検査とテスト
 
-| コマンド                  | 内容                                             |
-| ------------------------- | ------------------------------------------------ |
-| `just go-fmt`             | `cmd/`、`internal/` の Go のファイルの書式を直す |
-| `just go-lint`            | 書式、lint、層の依存の向き                       |
-| `just go-test`            | テスト (データ競合の検出つき)                    |
-| `just go-mod-check`       | `go.mod` の依存の過不足                          |
-| `just hooks-test`         | Claude Code のフック                             |
-| `just shell-lint`         | シェルのファイル                                 |
-| `just workflow-lint`      | workflow の構文                                  |
-| `just workflow-audit`     | workflow の安全性                                |
-| `just actions-lock-check` | action の固定                                    |
+| コマンド                  | 内容                                                           |
+| ------------------------- | -------------------------------------------------------------- |
+| `just go-fmt`             | `cmd/`、`internal/` の Go のファイルの書式を直す               |
+| `just go-lint`            | 書式、lint、層の依存の向き                                     |
+| `just go-test`            | テスト (データ競合の検出つき)                                  |
+| `just go-mod-check`       | `go.mod` の依存の過不足                                        |
+| `just sqlgen-lint`        | SQL を生成するツールの書式と lint                              |
+| `just sqlgen-test`        | SQL を生成するツールのテスト                                   |
+| `just sqlgen-mod-check`   | SQL を生成するツールの依存の過不足                             |
+| `just db-gen-check`       | SQL を 2 回生成し、同じになるか (`db/generated/` を書き換える) |
+| `just hooks-test`         | Claude Code のフック                                           |
+| `just shell-lint`         | シェルのファイル                                               |
+| `just workflow-lint`      | workflow の構文                                                |
+| `just workflow-audit`     | workflow の安全性                                              |
+| `just actions-lock-check` | action の固定                                                  |
 
 ## 層と依存の向き
 

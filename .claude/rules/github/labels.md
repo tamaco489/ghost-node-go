@@ -9,7 +9,7 @@ Issue と PR に付ける GitHub のラベルと、コミットメッセージ�
 
 | ラベル   | 色        | 対象スコープ                                                                             |
 | -------- | --------- | ---------------------------------------------------------------------------------------- |
-| `go`     | `#bc12cc` | Go のコード (`cmd/`、`internal/`、`db/`、`go.mod`、`.golangci.yaml`)                     |
+| `go`     | `#bc12cc` | Go のコード (`cmd/`、`internal/`、`tools/`、`db/`、`go.mod`、`.golangci.yaml`)           |
 | `ci`     | `#8ffdfe` | CI ワークフロー (`.github/workflows/ci-*.yaml`、`claude-*.yaml`)                         |
 | `claude` | `#f49c51` | Claude Code の設定 (`CLAUDE.md`、`.claude/` 配下)                                        |
 | `repo`   | `#0e8a16` | リポジトリ全体 (`README`、`docs/` 配下、`.github/` の非ワークフロー、直下の設定ファイル) |

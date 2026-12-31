@@ -48,19 +48,33 @@ It listens on `127.0.0.1:25432`. The database and the user are both named `ghost
 
 The password is set when the data volume is first created. Changing the value in `.env` later does not change the password in the database.
 
+## Generate the SQL
+
+Checks the CSV files in [db/master](../../db/master) and generates the SQL to load into the database in `db/generated/`. The tool is in [tools/sqlgen](../../tools/sqlgen) and runs with the local Go. It does not need the database.
+
+```sh
+just db-gen
+```
+
+It writes three files: `master.sql`, `shared.sql`, and `users.sql`. `users.sql` is over 300 MB, so the generated SQL is not committed.
+
 ## Checks and tests
 
-| Command                   | What it does                                            |
-| ------------------------- | ------------------------------------------------------- |
-| `just go-fmt`             | Formats Go files in `cmd/`, `internal/` (rewrites them) |
-| `just go-lint`            | Formatting, lint, layer dependencies                    |
-| `just go-test`            | Tests (with the data race detector)                     |
-| `just go-mod-check`       | Missing or unused modules in `go.mod`                   |
-| `just hooks-test`         | Claude Code hooks                                       |
-| `just shell-lint`         | Shell scripts                                           |
-| `just workflow-lint`      | Workflow syntax                                         |
-| `just workflow-audit`     | Workflow security                                       |
-| `just actions-lock-check` | Pinned actions                                          |
+| Command                   | What it does                                                                  |
+| ------------------------- | ----------------------------------------------------------------------------- |
+| `just go-fmt`             | Formats Go files in `cmd/`, `internal/` (rewrites them)                       |
+| `just go-lint`            | Formatting, lint, layer dependencies                                          |
+| `just go-test`            | Tests (with the data race detector)                                           |
+| `just go-mod-check`       | Missing or unused modules in `go.mod`                                         |
+| `just sqlgen-lint`        | Formatting and lint of the SQL generator                                      |
+| `just sqlgen-test`        | Tests of the SQL generator                                                    |
+| `just sqlgen-mod-check`   | Missing or unused modules in the SQL generator                                |
+| `just db-gen-check`       | Generates the SQL twice and checks that both match (rewrites `db/generated/`) |
+| `just hooks-test`         | Claude Code hooks                                                             |
+| `just shell-lint`         | Shell scripts                                                                 |
+| `just workflow-lint`      | Workflow syntax                                                               |
+| `just workflow-audit`     | Workflow security                                                             |
+| `just actions-lock-check` | Pinned actions                                                                |
 
 ## Layers and dependency direction
 
