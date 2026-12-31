@@ -29,8 +29,9 @@ On startup the server logs the address it listens on. When it receives `SIGINT` 
 
 ## Checks and tests
 
-| Command                   | What it checks                        |
+| Command                   | What it does                          |
 | ------------------------- | ------------------------------------- |
+| `just go-fmt`             | Formats Go files (rewrites them)      |
 | `just go-lint`            | Formatting, lint, layer dependencies  |
 | `just go-test`            | Tests (with the data race detector)   |
 | `just go-mod-check`       | Missing or unused modules in `go.mod` |

@@ -57,6 +57,7 @@ cd src && git stash
 just db-load
 just db-gen
 just fmt
+just go-fmt
 just --fmt
 scripts/db-load.sh
 bash scripts/db-load.sh
@@ -133,6 +134,9 @@ touch "$W/a b.txt"
 mkdir -p /tmp/rev && cp -R src /tmp/rev/
 dir=$(mktemp -d); cp -R src "$dir"; rm -f "$dir/a.cpp"
 just --list
+just go-lint
+just go-test
+just go-mod-check
 just test-unit
 just --fmt --check
 docker build --check -f Dockerfile .
