@@ -28,7 +28,19 @@ paths:
 
 ### 書き方
 
-- テーブル駆動テストは `map[string]struct{...}` で書き、キーを日本語のケース名にする
+- テーブル駆動テストは `map[string]struct{...}` で書き、キーを日本語のケース名にする。受ける値と断る値は、同じ map に並べる
+
+```go
+tests := map[string]struct {
+	name string
+	want bool
+}{
+	"英字だけの名前は受ける": {name: "alice", want: true},
+	"空の名前は断る": {name: "", want: false},
+}
+```
+
+- 応答のヘッダーは `rec.Result().Header` で確かめる。`rec.Header()` は `WriteHeader` のあとに付けたヘッダーも見えるため、実際には送られないものを見落とす
 - 単体テストで `time.Sleep` しない
 - 同時実行のテストは、開始を揃え、成功の数だけでなく結果ごとの合計も確かめる
 - 別の goroutine で `t.Fatal` を呼ばない

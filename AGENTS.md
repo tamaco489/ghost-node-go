@@ -9,6 +9,7 @@
 - `cmd/`、`internal/`: `.claude/rules/go/architecture.md`
 - handler と起動の処理: `.claude/rules/go/http.md`
 - `*_test.go`: `.claude/rules/go/test.md`
+- コメント (すべてのコードと設定): `.claude/rules/code/comments.md`
 
 関係のない規約は読まない。
 
@@ -21,6 +22,12 @@ Go のコードを変えたら、`just go-lint`、`just go-test`、`just go-mod-
 - 許可されたコマンドは、書いてあるとおりに 1 つずつ動かす。`2>&1`、`echo`、パイプ、`&&` を付けない (`cd <worktree> && just go-lint` は例外として可)
 - ファイルを読むときは `read`、名前で探すときは `glob`、内容で探すときは `grep` のツールを使う。シェルの `cat`、`ls`、`find`、`grep` は使わない
 - 同じ失敗が 3 回続いたら止めて報告する。効かなかった変更は元に戻す
+- `go` や `gofmt` は直接動かさず、`just` のレシピを使う
+
+## 終わる前の見直し
+
+- ケース名が日本語か、指示にない公開の名前やファイルを足していないかを見る
+- 規約の「検証」をすべて動かしたかを見る。動かせなかったものは「未実行」と報告する
 
 ## 禁止事項
 
