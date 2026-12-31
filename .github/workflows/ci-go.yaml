@@ -53,6 +53,12 @@ jobs:
       - name: Check module dependencies
         run: just go-mod-check
 
+      - name: Run golangci-lint (sqlgen)
+        run: just sqlgen-lint
+
+      - name: Check module dependencies (sqlgen)
+        run: just sqlgen-mod-check
+
   test:
     name: Go tests
     runs-on: ubuntu-26.04
@@ -74,3 +80,9 @@ jobs:
 
       - name: Run tests
         run: just go-test
+
+      - name: Run tests (sqlgen)
+        run: just sqlgen-test
+
+      - name: Check generated SQL
+        run: just db-gen-check
