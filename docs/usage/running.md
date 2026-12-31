@@ -43,13 +43,13 @@ On startup the server logs the address it listens on. When it receives `SIGINT` 
 
 ## Layers and dependency direction
 
-| Location                       | Contents                                | Internal layers it may import |
-| ------------------------------ | --------------------------------------- | ----------------------------- |
-| `internal/domain/`             | Business rules                          | None                          |
-| `internal/usecase/`            | Application flow, repository interfaces | `domain`                      |
-| `internal/adapter/handler/`    | Parsing HTTP requests and responding    | `usecase`, `domain`           |
-| `internal/adapter/repository/` | Implementations of `usecase` interfaces | `usecase`, `domain`           |
-| `internal/infrastructure/`     | Starting and stopping the HTTP server   | `domain`                      |
-| `cmd/server/`                  | Wiring                                  | All                           |
+| Location                       | Contents                                     | Internal layers it may import |
+| ------------------------------ | -------------------------------------------- | ----------------------------- |
+| `internal/domain/`             | Business rules                               | None                          |
+| `internal/usecase/`            | Application flow, repository interfaces      | `domain`                      |
+| `internal/adapter/handler/`    | Parsing HTTP requests and responding         | `usecase`, `domain`           |
+| `internal/adapter/repository/` | Implementations of `usecase` interfaces      | `usecase`, `domain`           |
+| `internal/infrastructure/`     | HTTP server start and stop, adjustable clock | `domain`                      |
+| `cmd/server/`                  | Wiring                                       | All                           |
 
 `depguard` in [.golangci.yaml](../../.golangci.yaml) checks the direction.

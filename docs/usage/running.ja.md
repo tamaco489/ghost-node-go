@@ -43,13 +43,13 @@ just run
 
 ## 層と依存の向き
 
-| 場所                           | 置くもの                             | 参照してよい内部の層 |
-| ------------------------------ | ------------------------------------ | -------------------- |
-| `internal/domain/`             | 業務ルール                           | なし                 |
-| `internal/usecase/`            | 処理の流れと repository の interface | `domain`             |
-| `internal/adapter/handler/`    | HTTP の要求の解析と応答              | `usecase`、`domain`  |
-| `internal/adapter/repository/` | `usecase` の interface の実装        | `usecase`、`domain`  |
-| `internal/infrastructure/`     | HTTP サーバーの起動と停止            | `domain`             |
-| `cmd/server/`                  | 組み立て                             | すべて               |
+| 場所                           | 置くもの                                      | 参照してよい内部の層 |
+| ------------------------------ | --------------------------------------------- | -------------------- |
+| `internal/domain/`             | 業務ルール                                    | なし                 |
+| `internal/usecase/`            | 処理の流れと repository の interface          | `domain`             |
+| `internal/adapter/handler/`    | HTTP の要求の解析と応答                       | `usecase`、`domain`  |
+| `internal/adapter/repository/` | `usecase` の interface の実装                 | `usecase`、`domain`  |
+| `internal/infrastructure/`     | HTTP サーバーの起動と停止、差し替えられる時計 | `domain`             |
+| `cmd/server/`                  | 組み立て                                      | すべて               |
 
 向きは [.golangci.yaml](../../.golangci.yaml) の `depguard` が確かめます。
