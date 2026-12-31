@@ -4,6 +4,8 @@ info:
   version: 1.0.0
   description: |
     負荷テストの標的にする HTTP サーバーの API です。
+    エラーの本文は、どれも `Error` の形です。404、405、501 は、どのエンドポイントにも共通で、
+    docs/api/load.ja.md の「エラー」の節に書いています。
 servers:
   - url: http://127.0.0.1:28080
 paths:
@@ -22,3 +24,17 @@ paths:
                 required: [status]
                 properties:
                   status: { const: ok }
+components:
+  schemas:
+    Error:
+      type: object
+      additionalProperties: false
+      required: [error]
+      properties:
+        error:
+          type: object
+          additionalProperties: false
+          required: [code, message]
+          properties:
+            code: { type: string }
+            message: { type: string }

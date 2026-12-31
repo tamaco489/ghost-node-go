@@ -25,4 +25,20 @@ just api-docs-down  # 止める
 curl -i http://127.0.0.1:28080/v1/health
 ```
 
-定義にないパスには 404、パスは合うがメソッドが違うときは 405 を返します。405 では、使えるメソッドを `Allow` で返します。
+## エラー
+
+ルーターが返すエラーは、`Content-Type: application/json` で次の形です。
+
+```json
+{ "error": { "code": "route_not_found", "message": "route not found" } }
+```
+
+次の順番で確かめ、先に当たったものを返します。
+
+| 場面                                                                                         | ステータス | `code`                   |
+| -------------------------------------------------------------------------------------------- | ---------- | ------------------------ |
+| メソッドが GET、HEAD、POST、PUT、PATCH、DELETE、CONNECT、OPTIONS、TRACE のどれでもない       | 501        | `method_not_implemented` |
+| 合うパスがない                                                                               | 404        | `route_not_found`        |
+| パスは合うが、メソッドが違う (`Allow` に使えるメソッドを返す。`/v1/health` では `GET, HEAD`) | 405        | `method_not_allowed`     |
+
+パスに登録した処理が自分で返す 404 と 405 は、この形に書き換えません。
