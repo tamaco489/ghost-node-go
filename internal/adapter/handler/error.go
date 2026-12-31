@@ -45,6 +45,35 @@ func newInternalError() apiError {
 	}
 }
 
+// newMethodNotImplementedError は、標準でないメソッドを表す 501 の値を返す。
+func newMethodNotImplementedError() apiError {
+	return apiError{
+		status:  http.StatusNotImplemented,
+		code:    "method_not_implemented",
+		message: "method not implemented",
+	}
+}
+
+// newRouteNotFoundError は、合うパスがないことを表す 404 の値を返す。
+func newRouteNotFoundError() apiError {
+	return apiError{
+		status:  http.StatusNotFound,
+		code:    "route_not_found",
+		message: "route not found",
+	}
+}
+
+// newMethodNotAllowedError は、パスは合うが、
+// メソッドが違うことを表す 405 の値を返す。
+// Allow は呼ぶ側が先に付ける。
+func newMethodNotAllowedError() apiError {
+	return apiError{
+		status:  http.StatusMethodNotAllowed,
+		code:    "method_not_allowed",
+		message: "method not allowed",
+	}
+}
+
 // writeError は、e をエラーの応答として書く。
 // JSON にできない場合は、何も書かずに error を返す。
 // DOC: https://pkg.go.dev/encoding/json#Marshal
