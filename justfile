@@ -12,10 +12,10 @@ run:
 health:
     curl --fail --silent --show-error --include http://127.0.0.1:28080/v1/health
 
-# Go のコードの書式を整形する (ファイルを書き換える)
+# cmd と internal の Go のコードの書式を整形する (ファイルを書き換える)
 [group('go')]
 go-fmt:
-    golangci-lint fmt
+    golangci-lint fmt cmd internal
 
 # Go のコードの書式、lint、層の依存の向きを検査する
 [group('go')]
