@@ -30,12 +30,14 @@
 | テスト     | 標準の `testing`           |
 | 検査       | golangci-lint (`depguard`) |
 | API の定義 | OpenAPI、Swagger UI        |
+| DB         | PostgreSQL                 |
+| コンテナ   | Docker Compose             |
 | コマンド   | just                       |
 | CI         | GitHub Actions             |
 
 ## 使い方
 
-[just](https://just.systems/) と、[.tool-versions](../.tool-versions) に書いたバージョンの Go と golangci-lint が要ります。API の定義を画面で読むときは、Docker も要ります。
+[just](https://just.systems/) と、[.tool-versions](../.tool-versions) に書いたバージョンの Go と golangci-lint が要ります。API の定義を画面で読むときと、DB を動かすときは、Docker も要ります。
 
 ```sh
 just run      # サーバーを起動する (Ctrl-C で止める)
@@ -50,6 +52,6 @@ just go-test  # テストを動かす
 
 | 文書                                    | 内容                                   |
 | --------------------------------------- | -------------------------------------- |
-| [サーバーの実行](./usage/running.ja.md) | 起動の詳細、環境変数、検査とテスト     |
+| [サーバーの実行](./usage/running.ja.md) | 起動の詳細、環境変数、DB、検査とテスト |
 | [API](./api/load.ja.md)                 | API の振る舞い、`curl` の例            |
 | [API の定義](./api/load.openapi.yaml)   | パス、項目、ステータスコード (OpenAPI) |

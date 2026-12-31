@@ -1,0 +1,40 @@
+# 手元で使う PostgreSQL。
+# justfile の db-up、db-down、db-logs、db-psql から使う。
+# 名前を固定しているので、
+# git worktree で作ったコピーでも、同じコンテナとボリュームを使う。
+# 分けたいときは、環境変数 COMPOSE_PROJECT_NAME で変える。
+name: ghost-node-go
+
+services:
+  db:
+    image: postgres:18.7-trixie@sha256:5bf055c7e002b432aea71501b03b09c53097f68e4456a87529efb48637fae579
+    environment:
+      POSTGRES_USER: ghost_node_go
+      POSTGRES_DB: ghost_node_go
+      POSTGRES_PASSWORD: ${POSTGRES_PASSWORD:?.env.example を .env にコピーし、POSTGRES_PASSWORD に値を書いてください}
+    volumes:
+      - db-data:/var/lib/postgresql
+    ports:
+      - "127.0.0.1:25432:5432"
+    healthcheck:
+      # 初期化中の一時的なサーバーは Unix ソケットだけで待つ。
+      # 初期化の途中で成功しないように、TCP で確かめる
+      test:
+        [
+          "CMD",
+          "pg_isready",
+          "-h",
+          "127.0.0.1",
+          "-U",
+          "ghost_node_go",
+          "-d",
+          "ghost_node_go",
+        ]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+      start_period: 60s
+      start_interval: 1s
+
+volumes:
+  db-data:

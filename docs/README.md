@@ -30,12 +30,14 @@ The only endpoint so far is `GET /v1/health`, which reports that the server is a
 | Testing        | The standard `testing` package |
 | Linting        | golangci-lint (`depguard`)     |
 | API definition | OpenAPI, Swagger UI            |
+| Database       | PostgreSQL                     |
+| Containers     | Docker Compose                 |
 | Commands       | just                           |
 | CI             | GitHub Actions                 |
 
 ## Usage
 
-You need [just](https://just.systems/), and Go and golangci-lint at the versions in [.tool-versions](../.tool-versions). To read the API definition in a browser, you also need Docker.
+You need [just](https://just.systems/), and Go and golangci-lint at the versions in [.tool-versions](../.tool-versions). To read the API definition in a browser or to run the database, you also need Docker.
 
 ```sh
 just run      # start the server (stop with Ctrl-C)
@@ -48,8 +50,8 @@ The server listens on `127.0.0.1:28080`. Run `just` to list the other commands.
 
 ## Documentation
 
-| Document                                  | Contents                                                            |
-| ----------------------------------------- | ------------------------------------------------------------------- |
-| [Running the server](./usage/running.md)  | Startup details, environment variables, linting and testing         |
-| [API](./api/load.md)                      | Behavior of the API, `curl` examples                                |
-| [API definition](./api/load.openapi.yaml) | Paths, fields, and status codes (OpenAPI, descriptions in Japanese) |
+| Document                                  | Contents                                                              |
+| ----------------------------------------- | --------------------------------------------------------------------- |
+| [Running the server](./usage/running.md)  | Startup details, environment variables, database, linting and testing |
+| [API](./api/load.md)                      | Behavior of the API, `curl` examples                                  |
+| [API definition](./api/load.openapi.yaml) | Paths, fields, and status codes (OpenAPI, descriptions in Japanese)   |

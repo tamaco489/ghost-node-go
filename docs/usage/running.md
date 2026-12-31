@@ -2,7 +2,7 @@
 
 [English](./running.md) | [日本語](./running.ja.md)
 
-Details of starting and stopping the server, and how to run the checks and tests.
+How to start and stop the server and the database, and how to run the checks and tests.
 
 ## Start and stop
 
@@ -26,6 +26,27 @@ On startup the server logs the address it listens on. When it receives `SIGINT` 
 | Reading the whole request                 | 10 s    |
 | Writing the response                      | 10 s    |
 | Keeping a connection for the next request | 60 s    |
+
+## Start and stop the database
+
+The database is PostgreSQL, which runs in the container defined in [compose.yaml](../../compose.yaml). The server does not use the database yet, so it runs without it.
+
+First, copy [.env.example](../../.env.example) to `.env` and set `POSTGRES_PASSWORD`. If it is empty, `just db-up` stops with an error.
+
+```sh
+cp .env.example .env
+```
+
+| Command        | What it does                                         |
+| -------------- | ---------------------------------------------------- |
+| `just db-up`   | Starts it and waits until it accepts connections     |
+| `just db-down` | Stops it and removes the container. The data is kept |
+| `just db-logs` | Shows the logs                                       |
+| `just db-psql` | Connects to the running database with `psql`         |
+
+It listens on `127.0.0.1:25432`. The database and the user are both named `ghost_node_go`.
+
+The password is set when the data volume is first created. Changing the value in `.env` later does not change the password in the database.
 
 ## Checks and tests
 
