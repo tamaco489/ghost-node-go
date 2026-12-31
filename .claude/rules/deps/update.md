@@ -29,7 +29,7 @@ paths:
 
 | 上げるもの         | そろえる場所                                                    |
 | ------------------ | --------------------------------------------------------------- |
-| Go                 | `go.mod`、`.tool-versions`                                      |
+| Go                 | `go.mod`、`tools/sqlgen/go.mod`、`.tool-versions`               |
 | golangci-lint      | `.tool-versions`、`scripts/install-golangci-lint.sh` のハッシュ |
 | action             | workflow の `uses:`、`.github/workflows/actions.lock`           |
 | `just`、検査の道具 | `scripts/install-*.sh` のバージョンとハッシュ                   |
