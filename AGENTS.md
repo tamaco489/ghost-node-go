@@ -14,7 +14,7 @@
 
 ## 検証
 
-Go のコードを変えたら、`just go-lint`、`just go-test`、`just go-mod-check` をすべて通す。
+Go のコードを変えたら、`just go-lint`、`just go-test`、`just go-mod-check` をすべて通す。書式の崩れは `just go-fmt` で直す (`just go-lint` は直さない)。
 
 ## 禁止事項
 
