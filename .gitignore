@@ -7,6 +7,9 @@ bin/
 *.test
 *.out
 
+# マスターの CSV から生成した SQL
+/db/generated/
+
 # 環境変数と機密情報
 .env
 .env.*
