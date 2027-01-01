@@ -11,7 +11,7 @@ services:
     # DOC: https://github.com/swagger-api/swagger-ui/blob/v5.36.0/docs/usage/configuration.md
     environment:
       URLS: >-
-        [{"url": "definitions/load.openapi.yaml", "name": "load"}]
+        [{"url": "definitions/load.openapi.yaml", "name": "load"}, {"url": "definitions/admin.openapi.yaml", "name": "admin"}]
       SUPPORTED_SUBMIT_METHODS: "[]"
       # 定義を外部の検査のサービスに送らない
       VALIDATOR_URL: none

@@ -46,12 +46,14 @@ just go-lint  # check formatting, lint, and layer dependencies
 just go-test  # run the tests
 ```
 
-The server listens on `127.0.0.1:28080`. Run `just` to list the other commands.
+The load port listens on `127.0.0.1:28080`, and the admin port on `127.0.0.1:29090`. Run `just` to list the other commands.
 
 ## Documentation
 
-| Document                                  | Contents                                                              |
-| ----------------------------------------- | --------------------------------------------------------------------- |
-| [Running the server](./usage/running.md)  | Startup details, environment variables, database, linting and testing |
-| [API](./api/load.md)                      | Behavior of the API, `curl` examples                                  |
-| [API definition](./api/load.openapi.yaml) | Paths, fields, and status codes (OpenAPI, descriptions in Japanese)   |
+| Document                                         | Contents                                                                              |
+| ------------------------------------------------ | ------------------------------------------------------------------------------------- |
+| [Running the server](./usage/running.md)         | Startup details, environment variables, database, linting and testing                 |
+| [API](./api/load.md)                             | Behavior of the API, `curl` examples                                                  |
+| [API definition](./api/load.openapi.yaml)        | Paths, fields, and status codes (OpenAPI, descriptions in Japanese)                   |
+| [Admin API](./api/admin.md)                      | Metrics on the admin port, metric names, `curl` examples                              |
+| [Admin API definition](./api/admin.openapi.yaml) | Paths, fields, and status codes of the admin port (OpenAPI, descriptions in Japanese) |
