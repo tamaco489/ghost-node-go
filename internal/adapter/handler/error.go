@@ -35,6 +35,15 @@ func newInvalidParameterError(message string) apiError {
 	}
 }
 
+// newBodyTooLargeError は、本文が上限を超えたことを表す 413 の値を返す。
+func newBodyTooLargeError() apiError {
+	return apiError{
+		status:  http.StatusRequestEntityTooLarge,
+		code:    "body_too_large",
+		message: "request body must be 1 MiB or less",
+	}
+}
+
 // newInternalError は、内部の誤りを表す 500 の値を返す。
 // 理由は応答に入れないので、引数は取らない。
 func newInternalError() apiError {
