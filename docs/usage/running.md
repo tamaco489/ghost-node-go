@@ -78,13 +78,13 @@ It writes three files: `master.sql`, `shared.sql`, and `users.sql`. `users.sql` 
 
 ## Layers and dependency direction
 
-| Location                       | Contents                                              | Internal layers it may import |
-| ------------------------------ | ----------------------------------------------------- | ----------------------------- |
-| `internal/domain/`             | Business rules                                        | None                          |
-| `internal/usecase/`            | Application flow, repository interfaces               | `domain`                      |
-| `internal/adapter/handler/`    | Parsing HTTP requests and responding                  | `usecase`, `domain`           |
-| `internal/adapter/repository/` | Implementations of `usecase` interfaces               | `usecase`, `domain`           |
-| `internal/infrastructure/`     | HTTP server start and stop, adjustable clock, metrics | `domain`                      |
-| `cmd/server/`                  | Wiring                                                | All                           |
+| Location                       | Contents                                                                      | Internal layers it may import |
+| ------------------------------ | ----------------------------------------------------------------------------- | ----------------------------- |
+| `internal/domain/`             | Business rules                                                                | None                          |
+| `internal/usecase/`            | Application flow, repository interfaces                                       | `domain`                      |
+| `internal/adapter/handler/`    | Parsing HTTP requests and responding                                          | `usecase`, `domain`           |
+| `internal/adapter/repository/` | Implementations of `usecase` interfaces                                       | `usecase`, `domain`           |
+| `internal/infrastructure/`     | HTTP server start and stop, adjustable clock, metrics, DB connection settings | `domain`                      |
+| `cmd/server/`                  | Wiring                                                                        | All                           |
 
 `depguard` in [.golangci.yaml](../../.golangci.yaml) checks the direction.
