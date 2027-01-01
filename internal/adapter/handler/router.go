@@ -6,6 +6,7 @@ import (
 	"log/slog"
 	"maps"
 	"net/http"
+	"time"
 )
 
 // standardMethods は、標準の HTTP のメソッドの一覧。
@@ -23,11 +24,20 @@ var standardMethods = map[string]bool{
 	http.MethodTrace:   true,
 }
 
-// NewRouter は、公開するエンドポイントを登録する。
-func NewRouter() http.Handler {
+// NewRouter は、負荷用のエンドポイントを登録する。
+// obs が nil のときは、リクエストを数えない。
+func NewRouter(obs RequestObserver) http.Handler {
 	mux := http.NewServeMux()
 	mux.HandleFunc("GET /v1/health", health)
-	return newRouter(mux)
+	return newRouter(mux, obs, time.Now)
+}
+
+// NewAdminRouter は、管理用のエンドポイントを登録する。
+// 管理用のリクエストは数えない。
+func NewAdminRouter(m Metrics) http.Handler {
+	mux := http.NewServeMux()
+	mux.HandleFunc("GET /metrics", serveMetrics(m))
+	return newRouter(mux, nil, time.Now)
 }
 
 // router は、ServeMux の既定の 404 と 405 を、
@@ -35,18 +45,22 @@ func NewRouter() http.Handler {
 // 登録した処理の応答は、そのまま返す。
 type router struct {
 	mux *http.ServeMux
+	obs RequestObserver
+	now func() time.Time
 }
 
 // newRouter は、mux の前に置いて、既定の応答をエラーの形にする。
-func newRouter(mux *http.ServeMux) http.Handler {
-	return router{mux: mux}
+// now は時刻を返す。テストで差し替えられるように受け取る。
+func newRouter(mux *http.ServeMux, obs RequestObserver, now func() time.Time) http.Handler {
+	return router{mux: mux, obs: obs, now: now}
 }
 
-// ServeHTTP は、標準でないメソッドを 501 にし、そのほかは mux に任せる。
-func (rt router) ServeHTTP(w http.ResponseWriter, r *http.Request) {
+// serve は応答を書き、数えるときの endpoint を返す。
+// 合うルートがないときは unmatched を返す。
+func (rt router) serve(w http.ResponseWriter, r *http.Request) string {
 	if !standardMethods[r.Method] {
 		writeErrorOrLog(w, newMethodNotImplementedError())
-		return
+		return unmatched
 	}
 	h, pattern := rt.mux.Handler(r)
 	// 登録した処理があるときは、パターンが空にならない。
@@ -55,7 +69,7 @@ func (rt router) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 	// Handler はその検査をしないので、mux に任せる。
 	if pattern != "" || r.RequestURI == "*" {
 		rt.mux.ServeHTTP(w, r)
-		return
+		return endpointOf(pattern)
 	}
 	rec := newDefaultRecorder()
 	h.ServeHTTP(rec, r)
@@ -69,6 +83,7 @@ func (rt router) ServeHTTP(w http.ResponseWriter, r *http.Request) {
 		// リダイレクトなどは、ServeMux の応答をそのまま返す。
 		rec.replay(w)
 	}
+	return unmatched
 }
 
 // writeErrorOrLog は、エラーの応答を書く。書けなかったときは、ログに残す。

@@ -12,11 +12,23 @@ just run
 
 On startup the server logs the address it listens on. When it receives `SIGINT` (Ctrl-C) or `SIGTERM`, it stops accepting connections, waits up to 10 seconds for requests in progress, and then exits.
 
-| Environment variable | Description       | Default           |
-| -------------------- | ----------------- | ----------------- |
-| `SERVER_ADDR`        | Address to listen | `127.0.0.1:28080` |
+| Environment variable | Description               | Default           |
+| -------------------- | ------------------------- | ----------------- |
+| `SERVER_ADDR`        | Address of the load port  | `127.0.0.1:28080` |
+| `ADMIN_ADDR`         | Address of the admin port | `127.0.0.1:29090` |
 
-`just health` calls the default address.
+`just health` calls the default address of the load port.
+
+## Ports and connection limits
+
+| Port  | Environment variable | Default address   | Connection limit |
+| ----- | -------------------- | ----------------- | ---------------- |
+| Load  | `SERVER_ADDR`        | `127.0.0.1:28080` | 4096             |
+| Admin | `ADMIN_ADDR`         | `127.0.0.1:29090` | 64               |
+
+When the number of open connections reaches the limit, a new connection is closed at once without a response. The metrics count only the connections to the load port. See [the admin API](../api/admin.md).
+
+If either port cannot be opened, the server closes the other one and exits with a non-zero status. On shutdown, both ports are stopped.
 
 ## Timeouts
 
