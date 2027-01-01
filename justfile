@@ -91,7 +91,7 @@ db-gen-check:
 # フックの試験を動かす
 [group('lint')]
 hooks-test:
-    python3 .claude/hooks/reviewer_readonly_test.py
+    scripts/hooks-test.sh
 
 # シェルのファイルを shellcheck で検査する (まだコミットしていないファイルも含む)
 [group('lint')]
