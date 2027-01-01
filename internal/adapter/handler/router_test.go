@@ -4,6 +4,7 @@ import (
 	"net/http"
 	"net/http/httptest"
 	"testing"
+	"time"
 )
 
 // 既定の 404 と 405 は、ServeMux.Handler がパターンを空で返すことに頼る。
@@ -52,7 +53,7 @@ func TestNonStandardMethodIsCheckedBeforeMux(t *testing.T) {
 	})
 
 	rec := httptest.NewRecorder()
-	newRouter(mux).ServeHTTP(rec, httptest.NewRequest("FOO", "/v1/any", nil))
+	newRouter(mux, nil, time.Now).ServeHTTP(rec, httptest.NewRequest("FOO", "/v1/any", nil))
 
 	if rec.Code != http.StatusNotImplemented {
 		t.Errorf("status = %d, want %d", rec.Code, http.StatusNotImplemented)
@@ -67,7 +68,7 @@ func TestRegisteredHandlerResponseIsKept(t *testing.T) {
 	})
 
 	rec := httptest.NewRecorder()
-	newRouter(mux).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/v1/items", nil))
+	newRouter(mux, nil, time.Now).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "/v1/items", nil))
 
 	if rec.Code != http.StatusNotFound {
 		t.Errorf("status = %d, want %d", rec.Code, http.StatusNotFound)
@@ -81,7 +82,7 @@ func TestRegisteredHandlerResponseIsKept(t *testing.T) {
 // Handler はその検査をしないので、router でも 400 のままになることを確かめる。
 func TestAsteriskRequestIsBadRequest(t *testing.T) {
 	rec := httptest.NewRecorder()
-	newRouter(http.NewServeMux()).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "*", nil))
+	newRouter(http.NewServeMux(), nil, time.Now).ServeHTTP(rec, httptest.NewRequest(http.MethodGet, "*", nil))
 
 	if rec.Code != http.StatusBadRequest {
 		t.Errorf("status = %d, want %d", rec.Code, http.StatusBadRequest)

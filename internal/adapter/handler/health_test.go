@@ -62,7 +62,7 @@ func TestHealth(t *testing.T) {
 	for name, tt := range tests {
 		t.Run(name, func(t *testing.T) {
 			rec := httptest.NewRecorder()
-			NewRouter().ServeHTTP(rec, httptest.NewRequest(tt.method, tt.path, nil))
+			NewRouter(nil).ServeHTTP(rec, httptest.NewRequest(tt.method, tt.path, nil))
 			res := rec.Result()
 
 			if res.StatusCode != tt.wantStatus {
